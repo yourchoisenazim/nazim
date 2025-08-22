@@ -1,0 +1,513 @@
+Copilot Chat
+AI image animator HTML structure and
+You said: <!DOCTYPE html> <html lang="en"> <head> <meta
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Animator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900">
+    <div id="root" class="min-h-screen bg-slate-900 text-gray-200 flex flex-col items-center p-4 sm:p-6">
+        <header class="text-center">
+            <div class="inline-flex items-center gap-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                </svg>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+                    <span data-t-key="appTitle" class="bg-gradient-to-r from-purple-400 to-indigo-500 text-transparent bg-clip-text">
+                        AI Image Animator
+                    </span>
+                </h1>
+            </div>
+            <p data-t-key="appSubtitle" class="mt-4 text-lg text-slate-400">Transform static images into dynamic videos with AI.</p>
+        </header>
+
+        <main id="main-content" class="w-full max-w-2xl mx-auto mt-8 p-6 sm:p-8 bg-slate-800/50 rounded-2xl shadow-2xl shadow-indigo-900/20 border border-slate-700 backdrop-blur-sm">
+            <div id="idle-view" class="w-full flex flex-col gap-6">
+                <div class="flex w-full justify-center p-1 bg-slate-700/50 rounded-lg">
+                    <button id="upload-mode-btn" class="w-1/2 py-2 px-4 text-sm font-medium rounded-md transition-colors disabled:cursor-not-allowed bg-indigo-600 text-white" data-t-key="uploadImageTab">Upload Image</button>
+                    <button id="generate-mode-btn" class="w-1/2 py-2 px-4 text-sm font-medium rounded-md transition-colors disabled:cursor-not-allowed text-slate-300 hover:bg-slate-700" data-t-key="generateImageTab">Generate Image</button>
+                </div>
+
+                <div id="upload-view">
+                     <div id="image-uploader" class="relative w-full aspect-video border-2 border-dashed rounded-xl flex items-center justify-center text-center p-4 transition-all duration-300 cursor-pointer bg-slate-800/50 hover:border-indigo-500 hover:bg-slate-800 border-slate-600">
+                        <input type="file" id="file-input" accept="image/png, image/jpeg" class="hidden" />
+                        <img id="image-preview" src="" alt="Preview" class="hidden max-h-full max-w-full object-contain rounded-lg" />
+                        <div id="upload-cta" class="flex flex-col items-center gap-2 text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                            </svg>
+                            <p class="font-semibold" data-t-key="uploadCTA">Click to upload an image</p>
+                            <p class="text-sm text-slate-500" data-t-key="uploadHint">PNG or JPG</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="generate-view" class="hidden flex flex-col gap-4 p-4 bg-slate-800 rounded-lg border border-slate-700">
+                    <div>
+                        <label for="image-prompt" class="block text-sm font-medium text-slate-300 mb-2" data-t-key="imagePromptLabel">Image Description</label>
+                        <textarea id="image-prompt" rows="3" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-lg placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" data-t-placeholder="imagePromptPlaceholder"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2" data-t-key="styleLabel">Choose a Style</label>
+                        <div class="flex items-center gap-2">
+                            <button id="ghibli-style-btn" class="flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors bg-indigo-600 text-white" data-t-key="ghibliStyle">Ghibli Style</button>
+                            <button id="canva-style-btn" class="flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors bg-slate-700 text-slate-300 hover:bg-slate-600" data-t-key="canvaStyle">Canva Style</button>
+                        </div>
+                    </div>
+                    <button id="generate-image-btn" class="w-full mt-2 inline-flex items-center justify-center gap-3 bg-purple-600 hover:bg-purple-700 disabled:bg-slate-600 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-transform duration-200 text-lg transform active:scale-95">
+                        <span class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                <path fill-rule="evenodd" d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 01.75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 019.75 22.5a.75.75 0 01-.75-.75c0-5.056 2.383-9.555 6.084-12.436A6.75 6.75 0 019.315 7.584zM15 3a.75.75 0 01.75.75c0 2.682-1.03 5.12-2.738 6.842A.75.75 0 0112 10.5a.75.75 0 01-.75-.75c0-2.682 1.03-5.12 2.738-6.842A.75.75 0 0115 3zM2.25 12a.75.75 0 01.75-.75c2.682 0 5.12 1.03 6.842 2.738a.75.75 0 010 1.024C8.12 16.97 5.682 18 3 18a.75.75 0 01-.75-.75c0-2.682 1.03-5.12 2.738-6.842A.75.75 0 012.25 12z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <span class="btn-text" data-t-key="generateButton">Generate Image</span>
+                        <span class="btn-spinner hidden">
+                             <svg class="animate-spin text-white w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <p id="generate-error" class="text-red-400 text-sm text-center mt-2 hidden"></p>
+                </div>
+                
+                <div>
+                    <label for="animation-prompt" class="block text-sm font-medium text-slate-300 mb-2" data-t-key="promptLabel">Animation Prompt</label>
+                    <textarea id="animation-prompt" rows="3" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-lg placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" data-t-placeholder="promptPlaceholder"></textarea>
+                </div>
+                
+                <button id="animate-btn" disabled class="w-full mt-2 inline-flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-600 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-transform duration-200 text-lg transform active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm14.024-.983a1.125 1.125 0 010 1.966l-5.603 3.113A1.125 1.125 0 019 15.113V8.887c0-.857.921-1.4 1.671-.983l5.603 3.113z" clip-rule="evenodd" />
+                    </svg>
+                    <span data-t-key="animateButton">Animate Image</span>
+                </button>
+            </div>
+
+            <div id="loading-view" class="hidden flex flex-col items-center justify-center p-8 gap-6 text-center">
+                <svg class="animate-spin text-indigo-500 h-12 w-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <h2 class="text-2xl font-bold text-indigo-400" data-t-key="loadingTitle">Animating Your Image</h2>
+                <p id="loading-message" class="text-slate-400 min-h-[40px]"></p>
+            </div>
+            
+            <div id="success-view" class="hidden flex flex-col items-center gap-6">
+                <h2 class="text-2xl font-bold text-green-400" data-t-key="successTitle">Animation Complete!</h2>
+                <video id="video-player" controls autoplay loop muted playsinline class="w-full rounded-lg shadow-lg border border-slate-700"></video>
+                <div class="flex flex-col sm:flex-row gap-4 w-full">
+                    <button id="download-btn" class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span data-t-key="downloadButton">Download Video</span>
+                    </button>
+                    <button id="reset-btn-success" class="w-full inline-flex items-center justify-center gap-2 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.664 0l3.181-3.183m-11.664 0l3.181-3.183a8.25 8.25 0 00-11.664 0l3.181 3.183" />
+                        </svg>
+                        <span data-t-key="createAnotherButton">Create Another</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="error-view" class="hidden text-center p-8 bg-red-900/20 rounded-lg">
+                <p class="text-red-400 font-semibold" data-t-key="animationFailed">Animation Failed</p>
+                <p id="error-message" class="mt-2 text-red-300"></p>
+                <button id="reset-btn-error" class="mt-6 inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.664 0l3.181-3.183m-11.664 0l3.181-3.183a8.25 8.25 0 00-11.664 0l3.181 3.183" />
+                    </svg>
+                    <span data-t-key="tryAgainButton">Try Again</span>
+                </button>
+            </div>
+        </main>
+        
+        <footer class="text-center py-6 mt-8 text-slate-500 text-sm">
+            <p data-t-key="footerText">Powered by Gemini. Create amazing video animations from a single image.</p>
+            <div class="mt-4">
+                <select id="locale-selector" class="bg-slate-800 border border-slate-700 rounded-md py-1 px-2 text-slate-300 text-xs focus:ring-indigo-500 focus:border-indigo-500" aria-label="Select language">
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="fr">FR</option>
+                </select>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="module">
+        import { GoogleGenAI } from "https://esm.sh/@google/genai@^1.14.0";
+
+        // --- STATE MANAGEMENT ---
+        const AppStatus = {
+            IDLE: 'IDLE',
+            GENERATING: 'GENERATING',
+            SUCCESS: 'SUCCESS',
+            ERROR: 'ERROR',
+        };
+
+        let status = AppStatus.IDLE;
+        let mode = 'upload'; // 'upload' or 'generate'
+        let imageFile = null;
+        let imageBase64 = null;
+        let imagePrompt = '';
+        let imageStyle = 'ghibli';
+        let isGeneratingImage = false;
+        let animationPrompt = '';
+        let generatedVideo = { url: null, blob: null };
+        let currentError = '';
+        let currentLocale = 'en';
+
+        // --- DOM ELEMENTS ---
+        const mainContent = document.getElementById('main-content');
+        const idleView = document.getElementById('idle-view');
+        const loadingView = document.getElementById('loading-view');
+        const successView = document.getElementById('success-view');
+        const errorView = document.getElementById('error-view');
+        
+        const uploadModeBtn = document.getElementById('upload-mode-btn');
+        const generateModeBtn = document.getElementById('generate-mode-btn');
+        const uploadView = document.getElementById('upload-view');
+        const generateView = document.getElementById('generate-view');
+        
+        const imageUploader = document.getElementById('image-uploader');
+        const fileInput = document.getElementById('file-input');
+        const imagePreview = document.getElementById('image-preview');
+        const uploadCta = document.getElementById('upload-cta');
+        
+        const imagePromptInput = document.getElementById('image-prompt');
+        const ghibliStyleBtn = document.getElementById('ghibli-style-btn');
+        const canvaStyleBtn = document.getElementById('canva-style-btn');
+        const generateImageBtn = document.getElementById('generate-image-btn');
+        const generateError = document.getElementById('generate-error');
+        
+        const animationPromptInput = document.getElementById('animation-prompt');
+        const animateBtn = document.getElementById('animate-btn');
+        
+        const loadingMessage = document.getElementById('loading-message');
+        const videoPlayer = document.getElementById('video-player');
+        const downloadBtn = document.getElementById('download-btn');
+        const resetBtnSuccess = document.getElementById('reset-btn-success');
+        
+        const errorMessage = document.getElementById('error-message');
+        const resetBtnError = document.getElementById('reset-btn-error');
+        const localeSelector = document.getElementById('locale-selector');
+
+        // --- I18N TRANSLATIONS ---
+        const translations = {
+          en: { appTitle: 'AI Image Animator', appSubtitle: 'Transform static images into dynamic videos with AI.', uploadCTA: 'Click to upload an image', uploadHint: 'PNG or JPG', promptLabel: 'Animation Prompt', promptPlaceholder: 'e.g., A photorealistic car driving down a sun-drenched road, cinematic...', animateButton: 'Animate Image', footerText: 'Powered by Gemini. Create amazing video animations from a single image.', errorFileRead: 'Failed to read the image file.', errorMissingInputs: 'Please upload an image and provide an animation prompt.', errorUnknown: 'An unknown error occurred during video generation.', animationFailed: 'Animation Failed', tryAgainButton: 'Try Again', loadingTitle: 'Animating Your Image', loadingMsg1: "Warming up the AI's imagination...", loadingMsg2: 'Gathering stardust and moonbeams...', loadingMsg3: 'Teaching pixels how to dance...', loadingMsg4: 'This can take a minute, great art needs patience.', loadingMsg5: 'Composing a symphony of motion...', loadingMsg6: 'Unleashing creative digital energy...', loadingMsg7: 'Almost there, the magic is happening!', successTitle: 'Animation Complete!', downloadButton: 'Download Video', createAnotherButton: 'Create Another', uploadImageTab: 'Upload Image', generateImageTab: 'Generate Image', imagePromptLabel: 'Image Description', imagePromptPlaceholder: 'e.g., A magical forest with glowing mushrooms', styleLabel: 'Choose a Style', canvaStyle: 'Canva Style', ghibliStyle: 'Ghibli Style', generateButton: 'Generate Image', generatingImage: 'Generating...', errorMissingImagePrompt: 'Please provide a description for the image.', errorImageGeneration: 'Image generation failed. Please try again or adjust your prompt.', },
+          es: { appTitle: 'Animador de Imágenes IA', appSubtitle: 'Transforma imágenes estáticas en videos dinámicos con IA.', uploadCTA: 'Haz clic para subir una imagen', uploadHint: 'PNG o JPG', promptLabel: 'Instrucción de Animación', promptPlaceholder: 'Ej: Un coche fotorrealista conduciendo por una carretera soleada, cinemático...', animateButton: 'Animar Imagen', footerText: 'Creado con Gemini. Crea increíbles animaciones de video a partir de una sola imagen.', errorFileRead: 'Error al leer el archivo de imagen.', errorMissingInputs: 'Por favor, sube una imagen y proporciona una instrucción de animación.', errorUnknown: 'Ocurrió un error desconocido durante la generación del video.', animationFailed: 'Falló la Animación', tryAgainButton: 'Intentar de Nuevo', loadingTitle: 'Animando Tu Imagen', loadingMsg1: 'Calentando la imaginación de la IA...', loadingMsg2: 'Recolectando polvo de estrellas y rayos de luna...', loadingMsg3: 'Enseñando a los píxeles a bailar...', loadingMsg4: 'Esto puede tardar un minuto, el gran arte necesita paciencia.', loadingMsg5: 'Componiendo una sinfonía de movimiento...', loadingMsg6: 'Liberando energía digital creativa...', loadingMsg7: '¡Casi listo, la magia está sucediendo!', successTitle: '¡Animación Completa!', downloadButton: 'Descargar Video', createAnotherButton: 'Crear Otro', uploadImageTab: 'Subir Imagen', generateImageTab: 'Generar Imagen', imagePromptLabel: 'Descripción de la Imagen', imagePromptPlaceholder: 'Ej: Un bosque mágico con hongos brillantes', styleLabel: 'Elige un Estilo', canvaStyle: 'Estilo Canva', ghibliStyle: 'Estilo Ghibli', generateButton: 'Generar Imagen', generatingImage: 'Generando...', errorMissingImagePrompt: 'Por favor, proporciona una descripción para la imagen.', errorImageGeneration: 'La generación de la imagen falló. Por favor, intenta de nuevo o ajusta tu descripción.', },
+          fr: { appTitle: "Animateur d'Image IA", appSubtitle: "Transformez des images statiques en vidéos dynamiques avec l'IA.", uploadCTA: 'Cliquez pour télécharger une image', uploadHint: 'PNG ou JPG', promptLabel: "Instruction d'Animation", promptPlaceholder: "Ex: Une voiture photoréaliste roulant sur une route ensoleillée, cinématique...", animateButton: "Animer l'Image", footerText: "Propulsé par Gemini. Créez d'incroyables animations vidéo à partir d'une seule image.", errorFileRead: "Échec de la lecture du fichier image.", errorMissingInputs: "Veuillez télécharger une image et fournir une instruction d'animation.", errorUnknown: "Une erreur inconnue s'est produite lors de la génération de la vidéo.", animationFailed: "L'animation a Échoué", tryAgainButton: 'Réessayer', loadingTitle: 'Animation de Votre Image', loadingMsg1: "Réchauffement de l'imagination de l'IA...", loadingMsg2: 'Collecte de poussière d’étoiles et de rayons de lune...', loadingMsg3: 'Apprendre aux pixels à danser...', loadingMsg4: 'Cela peut prendre une minute, le grand art demande de la patience.', loadingMsg5: 'Composition d’une symphonie du mouvement...', loadingMsg6: 'Libération de l’énergie numérique créative...', loadingMsg7: 'Presque terminé, la magie opère !', successTitle: 'Animation Terminée !', downloadButton: 'Télécharger la Vidéo', createAnotherButton: 'Créer une Autre', uploadImageTab: "Télécharger l'Image", generateImageTab: "Générer l'Image", imagePromptLabel: "Description de l'Image", imagePromptPlaceholder: 'Ex: Une forêt magique avec des champignons lumineux', styleLabel: 'Choisissez un Style', canvaStyle: 'Style Canva', ghibliStyle: 'Style Ghibli', generateButton: "Générer l'Image", generatingImage: 'Génération...', errorMissingImagePrompt: "Veuillez fournir une description pour l'image.", errorImageGeneration: "La génération d'image a échoué. Veuillez réessayer ou ajuster votre description.", },
+        };
+        const loadingMessagesKeys = ['loadingMsg1', 'loadingMsg2', 'loadingMsg3', 'loadingMsg4', 'loadingMsg5', 'loadingMsg6', 'loadingMsg7'];
+
+        const t = (key) => translations[currentLocale]?.[key] || translations['en'][key] || key;
+        
+        const updateAllText = () => {
+            document.querySelectorAll('[data-t-key]').forEach(el => {
+                const key = el.dataset.tKey;
+                el.textContent = t(key);
+            });
+            document.querySelectorAll('[data-t-placeholder]').forEach(el => {
+                const key = el.dataset.tPlaceholder;
+                el.placeholder = t(key);
+            });
+        };
+
+        const setLocale = (newLocale) => {
+            currentLocale = newLocale in translations ? newLocale : 'en';
+            localeSelector.value = currentLocale;
+            updateAllText();
+        };
+
+        // --- GEMINI SERVICE ---
+        if (!process.env.API_KEY) {
+            alert("API_KEY environment variable not set. Please set it to use the application.");
+            throw new Error("API_KEY environment variable not set");
+        }
+        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        
+        const generateImage = async (prompt, style) => {
+            let stylePrompt = style === 'ghibli'
+                ? 'in the style of Studio Ghibli, vibrant, detailed, anime aesthetic, hand-drawn feel, beautiful anime art'
+                : 'clean, simple, modern graphic design, vector art style, flat colors, Canva template style, minimalist';
+
+            const modifiedPrompt = `${prompt}, ${stylePrompt}`;
+
+            try {
+                const response = await ai.models.generateImages({
+                    model: 'imagen-3.0-generate-002', prompt: modifiedPrompt, config: { numberOfImages: 1, outputMimeType: 'image/jpeg', aspectRatio: '16:9' },
+                });
+                if (!response.generatedImages || response.generatedImages.length === 0) throw new Error("Image generation failed, no images returned.");
+                return response.generatedImages[0].image.imageBytes;
+            } catch (error) {
+                console.error("Error during image generation:", error);
+                throw new Error(t('errorImageGeneration'));
+            }
+        };
+
+        const generateVideoFromImage = async (base64ImageData, mimeType, prompt) => {
+            const modifiedPrompt = `${prompt}, photorealistic, cinematic, high detail, 15 second video`;
+            let operation;
+            try {
+                 operation = await ai.models.generateVideos({
+                    model: 'veo-2.0-generate-001', prompt: modifiedPrompt, image: { imageBytes: base64ImageData, mimeType: mimeType }, config: { numberOfVideos: 1 }
+                });
+            } catch (error) {
+                 console.error("Failed to start video generation:", error);
+                 throw new Error(error?.error?.message || "The service is currently busy. Please try again in a moment.");
+            }
+
+            while (!operation.done) {
+                await new Promise(resolve => setTimeout(resolve, 10000));
+                try {
+                    operation = await ai.operations.getVideosOperation({ operation: operation });
+                } catch (error) {
+                    console.error("Error polling for video:", error);
+                     throw new Error(error?.error?.message || "An unexpected error occurred while checking the video status.");
+                }
+            }
+
+            const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
+            if (!downloadLink) throw new Error("Video generation succeeded, but no download link was provided.");
+            
+            const response = await fetch(`${downloadLink}&key=${process.env.API_KEY}`);
+            if (!response.ok) throw new Error(`Failed to download the generated video. Status: ${response.status}`);
+            
+            const videoBlob = await response.blob();
+            const videoUrl = URL.createObjectURL(videoBlob);
+            return { url: videoUrl, blob: videoBlob };
+        };
+
+        // --- HELPER FUNCTIONS ---
+        const fileToBase64 = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = error => reject(error);
+        });
+
+        const base64ToFile = (base64, filename, mimeType) => {
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: mimeType });
+            return new File([blob], filename, { type: mimeType });
+        };
+        
+        let loadingInterval;
+        const startLoadingMessages = () => {
+            let i = 0;
+            loadingMessage.textContent = t(loadingMessagesKeys[i]);
+            loadingInterval = setInterval(() => {
+                i = (i + 1) % loadingMessagesKeys.length;
+                loadingMessage.textContent = t(loadingMessagesKeys[i]);
+            }, 3500);
+        };
+        const stopLoadingMessages = () => clearInterval(loadingInterval);
+        
+        // --- UI UPDATE LOGIC ---
+        const updateUI = () => {
+            // Views visibility
+            idleView.classList.toggle('hidden', status !== AppStatus.IDLE);
+            loadingView.classList.toggle('hidden', status !== AppStatus.GENERATING);
+            successView.classList.toggle('hidden', status !== AppStatus.SUCCESS);
+            errorView.classList.toggle('hidden', status !== AppStatus.ERROR);
+            
+            // Mode switcher
+            uploadModeBtn.classList.toggle('bg-indigo-600', mode === 'upload');
+            uploadModeBtn.classList.toggle('text-white', mode === 'upload');
+            uploadModeBtn.classList.toggle('text-slate-300', mode !== 'upload');
+            uploadModeBtn.classList.toggle('hover:bg-slate-700', mode !== 'upload');
+            
+            generateModeBtn.classList.toggle('bg-indigo-600', mode === 'generate');
+            generateModeBtn.classList.toggle('text-white', mode === 'generate');
+            generateModeBtn.classList.toggle('text-slate-300', mode !== 'generate');
+            generateModeBtn.classList.toggle('hover:bg-slate-700', mode !== 'generate');
+            
+            uploadView.classList.toggle('hidden', mode !== 'upload');
+            generateView.classList.toggle('hidden', mode !== 'generate');
+            
+            // Generate Style buttons
+            ghibliStyleBtn.classList.toggle('bg-indigo-600', imageStyle === 'ghibli');
+            ghibliStyleBtn.classList.toggle('text-white', imageStyle === 'ghibli');
+            ghibliStyleBtn.classList.toggle('bg-slate-700', imageStyle !== 'ghibli');
+            ghibliStyleBtn.classList.toggle('text-slate-300', imageStyle !== 'ghibli');
+            
+            canvaStyleBtn.classList.toggle('bg-indigo-600', imageStyle === 'canva');
+            canvaStyleBtn.classList.toggle('text-white', imageStyle === 'canva');
+            canvaStyleBtn.classList.toggle('bg-slate-700', imageStyle !== 'canva');
+            canvaStyleBtn.classList.toggle('text-slate-300', imageStyle !== 'canva');
+
+            // Button states
+            animateBtn.disabled = !imageBase64 || !animationPrompt || status === AppStatus.GENERATING;
+            
+            const isGenerating = status === AppStatus.GENERATING;
+            [uploadModeBtn, generateModeBtn, fileInput, imagePromptInput, ghibliStyleBtn, canvaStyleBtn, animationPromptInput].forEach(el => el.disabled = isGenerating);
+            
+            generateImageBtn.disabled = isGeneratingImage || !imagePrompt || isGenerating;
+            
+            // Generate Image Button text/spinner
+            generateImageBtn.querySelector('.btn-text').textContent = isGeneratingImage ? t('generatingImage') : t('generateButton');
+            generateImageBtn.querySelector('.btn-icon').classList.toggle('hidden', isGeneratingImage);
+            generateImageBtn.querySelector('.btn-spinner').classList.toggle('hidden', !isGeneratingImage);
+
+            if (status === AppStatus.ERROR) {
+                errorMessage.textContent = currentError;
+            }
+        };
+
+        // --- EVENT HANDLERS ---
+        const handleImageSelect = async (file) => {
+            imageFile = file;
+            try {
+                imageBase64 = await fileToBase64(file);
+                const previewUrl = URL.createObjectURL(file);
+                imagePreview.src = previewUrl;
+                imagePreview.classList.remove('hidden');
+                uploadCta.classList.add('hidden');
+                imageUploader.classList.add('border-indigo-500');
+                imageUploader.classList.remove('border-slate-600');
+                updateUI();
+            } catch (err) {
+                currentError = t('errorFileRead');
+                status = AppStatus.ERROR;
+                updateUI();
+            }
+        };
+
+        const handleGenerateImage = async () => {
+            if (!imagePrompt) {
+                generateError.textContent = t('errorMissingImagePrompt');
+                generateError.classList.remove('hidden');
+                return;
+            }
+            generateError.classList.add('hidden');
+            isGeneratingImage = true;
+            updateUI();
+
+            try {
+                const b64 = await generateImage(imagePrompt, imageStyle);
+                const file = base64ToFile(b64, 'generated-image.jpeg', 'image/jpeg');
+                await handleImageSelect(file);
+                mode = 'upload';
+                imagePromptInput.value = '';
+                imagePrompt = '';
+            } catch (err) {
+                generateError.textContent = err.message;
+                generateError.classList.remove('hidden');
+            } finally {
+                isGeneratingImage = false;
+                updateUI();
+            }
+        };
+
+        const handleGenerate = async () => {
+            if (!imageBase64 || !animationPrompt) {
+                currentError = t('errorMissingInputs');
+                status = AppStatus.ERROR;
+                updateUI();
+                return;
+            }
+            status = AppStatus.GENERATING;
+            startLoadingMessages();
+            updateUI();
+
+            try {
+                generatedVideo = await generateVideoFromImage(imageBase64, imageFile?.type || 'image/jpeg', animationPrompt);
+                status = AppStatus.SUCCESS;
+                videoPlayer.src = generatedVideo.url;
+            } catch (err) {
+                status = AppStatus.ERROR;
+                currentError = err.message;
+            } finally {
+                stopLoadingMessages();
+                updateUI();
+            }
+        };
+
+        const handleReset = () => {
+            status = AppStatus.IDLE;
+            mode = 'upload';
+            imageFile = null;
+            imageBase64 = null;
+            imagePrompt = '';
+            animationPrompt = '';
+            imageStyle = 'ghibli';
+            generatedVideo = { url: null, blob: null };
+            currentError = '';
+            imagePreview.src = '';
+            imagePreview.classList.add('hidden');
+            uploadCta.classList.remove('hidden');
+            imageUploader.classList.remove('border-indigo-500');
+            imageUploader.classList.add('border-slate-600');
+            fileInput.value = '';
+            imagePromptInput.value = '';
+            animationPromptInput.value = '';
+            generateError.classList.add('hidden');
+            updateUI();
+        };
+
+        // --- EVENT LISTENERS ---
+        uploadModeBtn.addEventListener('click', () => {
+            mode = 'upload';
+            updateUI();
+        });
+        generateModeBtn.addEventListener('click', () => {
+            mode = 'generate';
+            updateUI();
+        });
+        imageUploader.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handleImageSelect(e.target.files[0]);
+        });
+        imagePromptInput.addEventListener('input', (e) => {
+            imagePrompt = e.target.value;
+            generateError.classList.add('hidden');
+            updateUI();
+        });
+        ghibliStyleBtn.addEventListener('click', () => {
+            imageStyle = 'ghibli';
+            updateUI();
+        });
+        canvaStyleBtn.addEventListener('click', () => {
+            imageStyle = 'canva';
+            updateUI();
+        });
+        generateImageBtn.addEventListener('click', handleGenerateImage);
+        animationPromptInput.addEventListener('input', (e) => {
+            animationPrompt = e.target.value;
+            updateUI();
+        });
+        animateBtn.addEventListener('click', handleGenerate);
+        downloadBtn.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = generatedVideo.url;
+            a.download = `animation_${Date.now()}.mp4`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        });
+        resetBtnSuccess.addEventListener('click', handleReset);
+        resetBtnError.addEventListener('click', handleReset);
+        localeSelector.addEventListener('change', (e) => setLocale(e.target.value));
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const browserLang = navigator.language.split(/[-_]/)[0];
+            setLocale(browserLang);
+            updateUI();
+        });
+    </script>
+</body>
+</html>
